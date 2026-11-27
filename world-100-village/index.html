@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>もし世界が100人の村だったら｜最新データ・ダッシュボード</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-badge">2024–2026年 最新公式統計ベース（2020年宗教データ含む）</div>
+      <h1>もし世界が<span class="accent-num">100人</span>の村だったら</h1>
+      <p class="hero-desc">
+        約82.2億人（2025年）が暮らす今の地球を「100人の村」に縮小。<br />
+        世界銀行・国連・WHO・Pew Research Center・Ethnologueの公開データから、7分野のいまを可視化しました。
+      </p>
+      <div class="hero-actions">
+        <a href="#compare-section" class="btn btn-primary">🙋 100人の村の中の「自分」を調べる</a>
+        <button id="open-audit-btn" class="btn btn-secondary" type="button">🔍 データ検証・注意事項を見る</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 7分野ナビゲーション -->
+    <nav class="category-nav" aria-label="7分野フィルター">
+      <div id="category-tabs" class="category-tabs"></div>
+    </nav>
+
+    <!-- 自分と比較セクション -->
+    <section id="compare-section" class="compare-panel" aria-labelledby="compare-heading">
+      <div class="compare-header">
+        <div>
+          <span class="section-eyebrow">INTERACTIVE COMPARISON</span>
+          <h2 id="compare-heading">🙋 100人の村の中の「あなた」と比較する</h2>
+          <p class="compare-sub">
+            答えたくない項目は「未回答（スキップ）」のままで構いません。
+            <strong class="privacy-pill">🔒 入力内容は保存・外部送信されません（ページを閉じると消去されます）</strong>
+          </p>
+        </div>
+        <button id="reset-compare-btn" class="btn btn-ghost" type="button">入力をすべてリセット</button>
+      </div>
+
+      <div class="compare-grid">
+        <form id="compare-form" class="compare-form" onsubmit="return false;"></form>
+        <div id="compare-results" class="compare-results"></div>
+      </div>
+    </section>
+
+    <!-- 7分野ダッシュボードカード群 -->
+    <section aria-labelledby="dashboard-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">7 CATEGORIES · 100-VILLAGER VIEW</span>
+          <h2 id="dashboard-heading">世界のいまを「100人のドット」で見る</h2>
+        </div>
+        <p class="grid-legend">1つの丸（●）＝ <strong>1人</strong>（合計100人 ／ ※分母が異なる指標や平均値はその旨を明記）</p>
+      </div>
+      <div id="metrics-container" class="metrics-container"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        <strong>「もし世界が100人の村だったら」最新データ・ダッシュボード</strong><br />
+        各グラフの数値は2026年11月時点で確認した公式データに基づき、推測値での補完は行っていません。
+        宗教データは2020年時点（2025年公開）、言語データはEthnologue無料公開範囲（母語L1上位4言語のみ）を使用しています。
+      </p>
+    </div>
+  </footer>
+
+  <!-- データ検証モーダル -->
+  <dialog id="audit-dialog" class="audit-dialog">
+    <div class="audit-header">
+      <h3>📋 データ検証・作成ルールチェックリスト</h3>
+      <button id="close-audit-btn" class="btn btn-ghost" type="button">✕ 閉じる</button>
+    </div>
+    <div class="audit-body">
+      <ul>
+        <li><strong>出典URLとデータ年：</strong> すべての指標にデータの年と一次出典URLを明記しています。</li>
+        <li><strong>分母の正確さ：</strong> 「成人識字率」は<strong>15歳以上100人中</strong>、「予防接種率（DTP3・麻疹）」は<strong>1歳児100人中</strong>、「初等教育修了率」は<strong>該当年齢100人中</strong>として分母を明確に区別しています。</li>
+        <li><strong>平均値の扱い：</strong> 「世界平均1人あたりGDP（US$ 14,406）」と「世界平均寿命（73.5歳）」は人数に換算せず平均値のまま参考表示しています。</li>
+        <li><strong>合計100人の整合性：</strong> 地域・年齢・性別・都市農村・生活費・宗教などの内訳は合計が100人になるよう最大剰余法等で整理し、端数処理を注記しています。</li>
+        <li><strong>母語（L1）のみの集計と未取得データの明示：</strong> 言語は第2言語を含めると重複するため母語のみを使用。Ethnologueの詳細データは有料限定のため、確認できた上位4言語以外は推測で補わず「未取得」としています。</li>
+        <li><strong>最新データ年の違い：</strong> Pew Research Centerの宗教データは2025年6月公開レポートでも対象年が<strong>2020年</strong>であるため、バッジで明示しています。</li>
+        <li><strong>プライバシー保護：</strong> 比較フォームの入力はメモリ上のみで一時処理し、<code>localStorage</code> / <code>Cookie</code> / サーバー保存は一切行いません。</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
